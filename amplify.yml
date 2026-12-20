@@ -1,0 +1,14 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - test -n "$VITE_API_URL"
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'

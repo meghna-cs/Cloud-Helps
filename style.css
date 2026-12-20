@@ -1,0 +1,27 @@
+@import "tailwindcss" source(none);
+@source "./main.tsx";
+body{background:#f7f7f3;color:#19344c;font:15px/1.5 "Segoe UI",sans-serif}
+.wrap{width:min(1120px,92%);margin:auto}
+header,.panel{background:white;border-bottom:1px solid #dee5ea}
+.panel{border:1px solid #e0e6e9;border-radius:17px;box-shadow:0 3px 9px #14365406}
+.logo,.tile{background:#214e70;color:white;width:42px;height:42px;padding:9px;border-radius:13px}
+.tile,.active,.badge{background:#e7f0f8;color:#265d87}
+article:nth-child(3) svg,.Allocated{background:#ffeedc;color:#9c511f}
+article:last-child svg,.Delivered{background:#def3eb;color:#216653}
+button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;cursor:pointer;font-size:14px}
+button:disabled{opacity:.55;cursor:wait}
+nav button,.primary{padding:11px 16px;border-radius:10px}
+.link{color:#246291}button:hover{filter:brightness(.83);text-decoration:underline}
+aside{background:radial-gradient(circle at 74% 170%,#406787 30%,transparent 30.2%),linear-gradient(110deg,#15334e,#2b5677);padding:28px;border-radius:18px;color:white}
+aside p{color:#d6e4ef;margin-top:4px}
+.primary{background:#235578;color:white}
+aside button.primary{background:#ffbc83;color:#342516}
+h2{font-weight:700;font-size:19px;padding:20px 24px}
+small,th{display:block;color:#607589;font-size:12px}
+table{width:100%;white-space:nowrap;text-align:left;font-size:14px}
+td,th{padding:15px 24px;border-top:1px solid #edf0f3}
+th{display:table-cell;background:#f6f9fb}
+.badge{border-radius:20px;padding:5px 11px;font-weight:600;font-size:12px}
+label{flex:1;min-width:0;font-weight:600;font-size:14px}
+input,select{display:block;width:100%;border:1px solid #bccbd5;border-radius:9px;padding:9px;height:43px;margin-top:6px;font-weight:400}
+@media(max-width:750px){nav button{flex-direction:column;font-size:12px;padding:7px 4px}td,th{padding:13px}main{grid-template-columns:100%}}

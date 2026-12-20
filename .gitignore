@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.deps/
+*.db*
+__pycache__/
+.env*
+!.env.example
+lambda-package/
+.aws-sam/
+*.zip
+.aws/
+samconfig.toml
+.env

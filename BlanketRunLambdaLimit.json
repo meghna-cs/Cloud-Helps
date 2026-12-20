@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem","dynamodb:Scan","dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:ap-south-1:${aws:PrincipalAccount}:table/blanket-run-Records-*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream","logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:ap-south-1:${aws:PrincipalAccount}:log-group:/aws/lambda/blanket-run-api:*"
+    }
+  ]
+}

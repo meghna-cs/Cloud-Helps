@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Records:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: id, KeyType: HASH}
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowHeaders: [content-type]
+        AllowMethods: [GET, POST, PATCH, OPTIONS]
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName:
+        Fn::Sub: /aws/lambda/${AWS::StackName}-api
+      RetentionInDays: 7
+  Backend:
+    Type: AWS::Serverless::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName:
+        Fn::Sub: ${AWS::StackName}-api
+      CodeUri: lambda-package/
+      PermissionsBoundary:
+        Fn::Sub: arn:aws:iam::${AWS::AccountId}:policy/BlanketRunLambdaLimit
+      Handler: app.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 256
+      Timeout: 20
+      Environment:
+        Variables:
+          STORAGE: dynamodb
+          TABLE: {Ref: Records}
+      Policies:
+        - Statement:
+            - Effect: Allow
+              # TransactWriteItems authorizes each Put via dynamodb:PutItem.
+              Action: ['dynamodb:GetItem', 'dynamodb:Scan', 'dynamodb:PutItem']
+              Resource:
+                Fn::GetAtt: [Records, Arn]
+      Events:
+        Root:
+          Type: HttpApi
+          Properties:
+            ApiId: {Ref: Gateway}
+            Path: /api
+            Method: GET
+        Routes:
+          Type: HttpApi
+          Properties:
+            ApiId: {Ref: Gateway}
+            Path: /api/{proxy+}
+            Method: ANY
+Outputs:
+  ApiUrl:
+    Value:
+      Fn::Sub: https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+
